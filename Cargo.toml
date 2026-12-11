@@ -1,0 +1,26 @@
+[package]
+name = "rivals-modfix"
+version = "0.1.0"
+edition = "2021"
+description = "Fix Marvel Rivals mods broken by the Oct 30 2026 material layout change (ModMend)"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "rivals-modfix"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+aes = "0.8"
+# Pure-Rust Oodle decompressor – used on both native and wasm
+oozextract = "0.4"
+
+[profile.release]
+opt-level = 2
+strip = true
+lto = true
